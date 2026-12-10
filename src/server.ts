@@ -1,6 +1,8 @@
-import express, { type Express, type Request, type Response } from "express";
+import { type Express, type Request, type Response } from "express";
 import config from "./config/index";
-const app: Express = express();
+// const app: Express = express();
+
+import app from "./app"
 
 const port = config.port;
 
