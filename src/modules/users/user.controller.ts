@@ -13,7 +13,7 @@ const createUser = async(req:Request, res:Response)=>{
             statusCode:200,
             success:true,
             message:"User created Successfully",
-            data:result.rows[0]
+            data:result?.rows[0]
         })
 
     }catch(error:any){
