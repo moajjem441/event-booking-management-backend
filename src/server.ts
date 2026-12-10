@@ -1,17 +1,14 @@
-import { type Express, type Request, type Response } from "express";
 import config from "./config/index";
-// const app: Express = express();
-
 import app from "./app"
+import { initDB } from "./db";
 
 const port = config.port;
 
-// app.get('/', (req: Request, res: Response) => {
-//   res.send(`Assignment 2: Event Management Backend is running on port ${port}`);
-// });
-
-const main = () => {
+const main = async() => {
   try {
+
+   await initDB();
+
     app.listen(config.port, () => {
       console.log(
         `Assignment 2: Event Management Backend is running on port ${port}`,

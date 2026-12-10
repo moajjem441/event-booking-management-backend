@@ -7,7 +7,7 @@ dotenv.config({
 
 const config = {
   port: process.env.PORT || 5000,
-  // database_url: process.env.DATABASE_URL, // পরে ডাটাবেজ কানেক্ট করলে এখানে যোগ করবে
+  connection_string:process.env.DATABASE_URL// পরে ডাটাবেজ কানেক্ট করলে এখানে যোগ করবে
 };
 
 export default config;
