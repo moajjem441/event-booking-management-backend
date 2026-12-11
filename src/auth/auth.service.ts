@@ -1,9 +1,11 @@
-import jwt from "jsonwebtoken";
+import jwt,{type SignOptions} from "jsonwebtoken";
 import { pool } from "../db";
 import globalErrorHandler from "../middleware/globalErrorHandler";
 import { AppError } from "../utils/appError";
 import type { ISigninUser, ISignupUser } from "./auth.interface";
 import bcrypt from "bcrypt";
+import config from "../config";
+
 
 
 const authSingupServiceIntoDB= async(payload:ISignupUser)=>{
@@ -31,7 +33,9 @@ const authSingupServiceIntoDB= async(payload:ISignupUser)=>{
 
 
 
-const authLonginServiceIntoDB = async(payload:ISigninUser)=>{
+
+
+const authSigninServiceIntoDB = async(payload:ISigninUser)=>{
 
     const {email,password}= payload;
 
@@ -59,7 +63,25 @@ const authLonginServiceIntoDB = async(payload:ISigninUser)=>{
         }
 
 
-        const accessToken = jwt.sign()
+       
+
+        const accessToken = jwt.sign(jwtPayload,config.jwt_secret,{
+          expiresIn:config.jwt_expire_in as SignOptions["expiresIn"]
+        
+        })
+
+
+        
+
+        return {
+  token: accessToken,
+  user: {
+    id: user.rows[0].id,
+    name: user.rows[0].name,
+    email: user.rows[0].email,
+    role: user.rows[0].role,
+  }
+};
 
 }
 
@@ -69,4 +91,5 @@ const authLonginServiceIntoDB = async(payload:ISigninUser)=>{
 
 export const authService={
     authSingupServiceIntoDB,
+    authSigninServiceIntoDB
 }

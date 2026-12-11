@@ -78,7 +78,8 @@ app.get("/api/v1/users",async(req:Request,res:Response)=>{
 })
 
 
-app.use("/api/v1/auth",authRoute)
+app.use("/api/v1/auth",authRoute);
+app.use("/app/v1/auth",authRoute);
 
 
 

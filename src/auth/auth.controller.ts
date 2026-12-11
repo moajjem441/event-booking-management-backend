@@ -28,6 +28,30 @@ const authSignupController = async(req:Request,res:Response)=>{
 
 }
 
+
+
+
+const authSignController=async(req:Request, res:Response)=>{
+
+    const {email,password}= req.body
+    
+    if(!email || !password){
+        throw new AppError(401,"Email or Password doesn't exist");
+    }
+    
+    const result = await authService.authSigninServiceIntoDB(req.body);
+
+    sendResponse(res,{
+        statusCode:200,
+        success:true,
+        message:"User logged in successfully"
+    })
+
+
+
+}
+
 export const authController = {
 authSignupController,
+authSignController
 }
