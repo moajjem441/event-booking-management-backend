@@ -5,6 +5,9 @@ import { pool } from "./db";
 import {  userRoute } from "./modules/users/user.route";
 import { authRoute } from "./auth/auth.route";
 import globalErrorHandler from "./middleware/globalErrorHandler";
+import sendResponse from "./utils/sendResponse";
+import { AppError } from "./utils/appError";
+import { eventRoute } from "./modules/events/event.route";
 
 
 const app = express();
@@ -49,10 +52,12 @@ app.get('/', (req: Request, res: Response) => {
 //   }
 // })
 
+//
+
+
+
+//users module---------------
 app.use("/api/v1/users",userRoute)
-
-
-
 app.get("/api/v1/users",async(req:Request,res:Response)=>{
   try{
 
@@ -77,9 +82,59 @@ app.get("/api/v1/users",async(req:Request,res:Response)=>{
   }
 })
 
+
+//authentication && authorization
 app.use("/api/v1/auth",authRoute);
 app.use("/app/v1/auth",authRoute);
 
+
+
+
+//events module-----------------------
+// app.post("/api/v1/events",async(req:Request,res:Response)=>{
+
+  
+//     const {title,description,category,date,location,total_seats,price,} = req.body;
+
+//     const organizer_id = req.user;
+//     const available_seats=Number(total_seats)
+
+
+//     if ( !title || !description ||  !category || !date ||  !location ||  total_seats === undefined ||  price === undefined    ) {
+//       throw new AppError(400, "All required fields must be provided");
+//     }
+
+
+//     if (Number(total_seats) <= 0) {
+//       throw new AppError(400, "Total seats must be greater than 0");
+//     }
+
+//      if (Number(price) < 0) {
+//       throw new AppError(400, "Price must be 0 or greater");
+//     }
+
+
+//      if (isNaN(Date.parse(date))) {
+//       throw new AppError(400, "Invalid date format");
+//     }
+
+//   const result = await pool.query(`
+    
+//     INSERT INTO events(title,description,category,date,location,total_seats,available_seats,price, organizer_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING*
+
+//     `,[title,description,category,date,location,Number(total_seats),available_seats,price,organizer_id]);
+
+
+//     sendResponse(res,{
+//       statusCode:201,
+//       success:true,
+//       message:"Event created successfully",
+//       data: result
+//     })
+  
+
+// });
+app.use("/api/v1/events",eventRoute)
 
 
 app.use(globalErrorHandler)

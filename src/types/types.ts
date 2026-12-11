@@ -1,1 +1,1 @@
-export type Roles = "attendee" | "organiger"
+export type Roles = "attendee" | "organizer";
