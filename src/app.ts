@@ -3,6 +3,8 @@ import config from "./config";
 import express ,{Router, type Request,type Response} from "express";
 import { pool } from "./db";
 import {  userRoute } from "./modules/users/user.route";
+import { authRoute } from "./auth/auth.route";
+import globalErrorHandler from "./middleware/globalErrorHandler";
 
 
 const app = express();
@@ -47,7 +49,7 @@ app.get('/', (req: Request, res: Response) => {
 //   }
 // })
 
-app.post("/api/v1/users",userRoute)
+app.use("/api/v1/users",userRoute)
 
 
 
@@ -76,4 +78,9 @@ app.get("/api/v1/users",async(req:Request,res:Response)=>{
 })
 
 
+app.use("/api/v1/auth",authRoute)
+
+
+
+app.use(globalErrorHandler)
 export default app;
