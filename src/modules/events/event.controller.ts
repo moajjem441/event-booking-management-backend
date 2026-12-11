@@ -49,7 +49,21 @@ sendResponse(res, {
 
 
 
+const eventGetAllController = async(req:Request,res:Response)=>{
+    const allEvents = await eventService.eventGetAllIntoDB(req.body);
+
+    sendResponse(res,{
+        statusCode:200,
+        success:true,
+        message:"Events retrieved successfully",
+        data:allEvents
+    })
+    
+    }
+
+
 
 export  const  eventController = {
     eventCreateController,
+    eventGetAllController
 }

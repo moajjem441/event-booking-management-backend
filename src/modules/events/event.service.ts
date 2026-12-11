@@ -21,9 +21,21 @@ const eventCreateService = async(payload:ICreateEvent)=>{
 }
 
 
+const eventGetAllIntoDB = async(payload:ICreateEvent)=>{
+
+    const result = await pool.query(`
+        SELECT * FROM events 
+        `)
+
+        return result.rows[0]
+
+}
+
+
 
 
 
 export const eventService ={
     eventCreateService,
+    eventGetAllIntoDB
 } 
