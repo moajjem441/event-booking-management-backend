@@ -187,6 +187,40 @@ const updateEventIntoDB = async (
 };
 
 
+const deleteEventFromDB = async(eventId:number, organizerId:number)=>{
+
+  const existingEventResult = await pool.query(`
+    
+    SELECT id, organizer_id FROM events WHERE id=$1
+    `,[eventId]);
+
+    if(existingEventResult.rows.length===0){
+      throw new AppError(404, "Event not found")
+    }
+
+    const existingEvent = existingEventResult.rows[0];
+
+    if(Number(existingEvent.organizer_id)!== Number(organizerId)){
+      throw new AppError(403,"You are not authorized to delete this event")
+    }
+
+
+    const confirmedBookingResult = await pool.query(`
+      
+      SELECT id FROM bookings WHERE event_id=$1 AND status='confirmed' LIMIT 1
+      `,[eventId]);
+
+
+      if(confirmedBookingResult.rows.length > 0){
+        throw new AppError(400,"Cannot delete event with confirmed bookings");
+      }
+
+      await pool.query(`DELETE FROM events WHERE id=$1`,[eventId]);
+
+      return null;
+
+
+}
 
 
 
