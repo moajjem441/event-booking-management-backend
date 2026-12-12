@@ -1,10 +1,10 @@
 import jwt,{type SignOptions} from "jsonwebtoken";
-import { pool } from "../db";
-import globalErrorHandler from "../middleware/globalErrorHandler";
-import { AppError } from "../utils/appError";
 import type { ISigninUser, ISignupUser } from "./auth.interface";
 import bcrypt from "bcrypt";
-import config from "../config";
+import { pool } from "../../db";
+import { AppError } from "../../utils/appError";
+import config from "../../config";
+
 
 
 

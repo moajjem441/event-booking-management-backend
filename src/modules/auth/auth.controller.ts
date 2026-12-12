@@ -1,5 +1,6 @@
-import { AppError } from "../utils/appError";
-import sendResponse from "../utils/sendResponse";
+
+import { AppError } from "../../utils/appError";
+import sendResponse from "../../utils/sendResponse";
 import { authService } from "./auth.service";
 
 import type {Response, Request} from 'express';

@@ -3,11 +3,11 @@ import config from "./config";
 import express ,{Router, type Request,type Response} from "express";
 import { pool } from "./db";
 import {  userRoute } from "./modules/users/user.route";
-import { authRoute } from "./auth/auth.route";
 import globalErrorHandler from "./middleware/globalErrorHandler";
 import sendResponse from "./utils/sendResponse";
 import { AppError } from "./utils/appError";
 import { eventRoute } from "./modules/events/event.route";
+import { authRoute } from "./modules/auth/auth.route";
 
 
 const app = express();
