@@ -50,7 +50,7 @@ sendResponse(res, {
 
 
 const eventGetAllController = async(req:Request,res:Response)=>{
-    const allEvents = await eventService.eventGetAllIntoDB(req.body);
+    const allEvents = await eventService.eventGetAllIntoDB();
 
     sendResponse(res,{
         statusCode:200,
@@ -62,8 +62,29 @@ const eventGetAllController = async(req:Request,res:Response)=>{
     }
 
 
+    const getSingleEventController = async(req:Request,res:Response)=>{
+    const {id} = req.params
+    const singleEvent = await eventService.getSingleEventService(id as string)
+
+    if (!singleEvent) {
+    throw new AppError(404, "Event not found");
+  }
+
+    sendResponse(res,{
+        statusCode:200,
+        success:true,
+        message:"Event retrieved successfully",
+        data:singleEvent
+    })
+    
+    }
+
+
+
+
 
 export  const  eventController = {
     eventCreateController,
-    eventGetAllController
+    eventGetAllController,
+    getSingleEventController
 }

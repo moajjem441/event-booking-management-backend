@@ -11,6 +11,8 @@ router.post("/",authorization("organizer"),eventController.eventCreateController
 
 router.get("/",eventController.eventGetAllController)
 
+router.get("/:id",eventController.getSingleEventController)
+
 
 
 export const eventRoute=router;

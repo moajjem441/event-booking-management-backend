@@ -135,7 +135,8 @@ app.use("/app/v1/auth",authRoute);
 
 // });
 app.use("/api/v1/events",eventRoute)
-app.use("/api/v1/events",eventRoute)
+// app.use("/api/v1/events",eventRoute)
+// app.use("/api/v1/events/:id",eventRoute)
 
 app.use(globalErrorHandler)
 export default app;
