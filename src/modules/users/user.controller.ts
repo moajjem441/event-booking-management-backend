@@ -30,6 +30,10 @@ const createUser = async(req:Request, res:Response)=>{
 
 
 
+const 
+
+
+
 export const userController={
     createUser,
 }

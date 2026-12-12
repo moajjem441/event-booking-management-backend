@@ -204,5 +204,6 @@ export const eventController = {
   eventCreateController,
   eventGetAllController,
   getSingleEventController,
-  updateEventController
+  updateEventController,
+  deleteEventController,
 };
