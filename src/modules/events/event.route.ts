@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { authorization } from "../../middleware/authorization";
+import { authorization } from '../../middleware/authorization';
 import { eventController } from "./event.controller";
 
 
@@ -16,6 +16,6 @@ router.get("/:id",eventController.getSingleEventController)
 
 router.patch("/:id",authorization("organizer"),eventController.updateEventController)
 
-
+router.delete("/:id",authorization("organizer"),eventController.)
 
 export const eventRoute=router;

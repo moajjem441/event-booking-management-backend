@@ -94,7 +94,6 @@ const getSingleEventController = async (req: Request, res: Response) => {
 
 
 const updateEventController = async (req: Request, res: Response) => {
-  // ১. URL থেকে id নিয়ে বৈধ পূর্ণসংখ্যা কি না চেক (400)
   const { id } = req.params;
   const eventId = Number(id);
 
@@ -102,18 +101,15 @@ const updateEventController = async (req: Request, res: Response) => {
     throw new AppError(400, "Invalid event ID");
   }
 
-  // ২. লগইন করা ইউজারের ID নেওয়া (তোমার মিডলওয়্যারে userId হলে req.user?.userId দেবে)
   const organizerId = Number(req.user?.id);
 
   if (!organizerId) {
     throw new AppError(401, "Unauthorized access");
   }
 
-  // ৩. শুধু পাঠানো ফিল্ডগুলোই ভ্যালিডেট করে updatePayload-এ রাখা
   const body = req.body || {};
   const updatePayload: IUpdateEventPayload = {};
 
-  // ৩.১ টেক্সট ফিল্ড চেক
   const stringFields = ["title", "description", "category", "location"] as const;
   for (const field of stringFields) {
     if (body[field] !== undefined) {
@@ -124,7 +120,6 @@ const updateEventController = async (req: Request, res: Response) => {
     }
   }
 
-  // ৩.২ date চেক
   if (body.date !== undefined) {
     if (typeof body.date !== "string" || Number.isNaN(Date.parse(body.date))) {
       throw new AppError(400, "Invalid date format");
@@ -132,7 +127,6 @@ const updateEventController = async (req: Request, res: Response) => {
     updatePayload.date = body.date;
   }
 
-  // ৩.৩ total_seats চেক
   if (body.total_seats !== undefined) {
     if (
       typeof body.total_seats !== "number" ||
@@ -144,7 +138,6 @@ const updateEventController = async (req: Request, res: Response) => {
     updatePayload.total_seats = body.total_seats;
   }
 
-  // ৩.৪ price চেক
   if (body.price !== undefined) {
     if (
       typeof body.price !== "number" ||
@@ -156,12 +149,10 @@ const updateEventController = async (req: Request, res: Response) => {
     updatePayload.price = body.price;
   }
 
-  // ৩.৫ কোনো বৈধ ফিল্ডই না পাঠালে 400 (Empty body / unknown fields only)
   if (Object.keys(updatePayload).length === 0) {
     throw new AppError(400, "At least one valid field is required to update");
   }
 
-  // ৪. সার্ভিস কল করে 200 রেসপন্স পাঠানো
   const updatedEvent = await eventService.updateEventIntoDB(
     eventId,
     organizerId,
@@ -178,6 +169,35 @@ const updateEventController = async (req: Request, res: Response) => {
 
 
 
+
+const deleteEventController = async(req: Request, res: Response)=>{
+
+  const { id } = req.params;
+  const eventId = Number(id);
+
+
+  if (typeof id !== "string" || !/^\d+$/.test(id) || eventId <= 0) {
+    throw new AppError(400, "Invalid event ID");
+  }
+
+
+  const organizerId = Number(req.user?.id);
+
+  if (!organizerId) {
+    throw new AppError(401, "Unauthorized access");
+  }
+
+
+  await eventService.deleteEventFromDB(eventId, organizerId);
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Event deleted successfully",
+    data: null,
+  });
+
+}
 
 
 export const eventController = {

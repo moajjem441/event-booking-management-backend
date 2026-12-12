@@ -229,4 +229,5 @@ export const eventService = {
   eventGetAllIntoDB,
   getSingleEventService,
   updateEventIntoDB,
+  deleteEventFromDB,
 };
