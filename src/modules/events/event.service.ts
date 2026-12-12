@@ -186,6 +186,10 @@ const updateEventIntoDB = async (
   }
 };
 
+
+
+
+
 export const eventService = {
   eventCreateService,
   eventGetAllIntoDB,
