@@ -97,6 +97,9 @@ const getSingleEventService = async (id: number) => {
   return result.rows[0];
 };
 
+
+
+
 const updateEventIntoDB = async (
   eventId: number,
   organizerId: number,
@@ -187,4 +190,5 @@ export const eventService = {
   eventCreateService,
   eventGetAllIntoDB,
   getSingleEventService,
+  updateEventIntoDB,
 };
