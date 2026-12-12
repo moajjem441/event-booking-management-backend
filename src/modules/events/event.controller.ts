@@ -64,7 +64,14 @@ const eventGetAllController = async(req:Request,res:Response)=>{
 
     const getSingleEventController = async(req:Request,res:Response)=>{
     const {id} = req.params
-    const singleEvent = await eventService.getSingleEventService(id as string)
+
+
+    const eventId = Number(id);
+ if (typeof id !== "string" || !/^\d+$/.test(id) || eventId <= 0) {
+  throw new AppError(400, "Invalid event ID");
+}
+
+    const singleEvent = await eventService.getSingleEventService(eventId)
 
     if (!singleEvent) {
     throw new AppError(404, "Event not found");

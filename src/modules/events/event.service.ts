@@ -32,7 +32,7 @@ const eventGetAllIntoDB = async()=>{
 }
 
 
-const getSingleEventService = async(id : string)=>{
+const getSingleEventService = async(id : number)=>{
 
     // const result = await pool.query(`
     //     SELECT e.*, json_build_object(
