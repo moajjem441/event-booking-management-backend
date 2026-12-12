@@ -21,7 +21,7 @@ const eventCreateService = async(payload:ICreateEvent)=>{
 }
 
 
-const eventGetAllIntoDB = async(search:string)=>{
+const eventGetAllIntoDB = async(search?:string)=>{
 
     if(search && search.trim() !== ""){
         const searchTerm= `%${search.trim()}%`;

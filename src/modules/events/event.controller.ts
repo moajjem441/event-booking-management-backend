@@ -53,7 +53,7 @@ const eventGetAllController = async(req:Request,res:Response)=>{
 
   const search = typeof req.query.search === "string" ? req.query.search : undefined
 
-    const allEvents = await eventService.eventGetAllIntoDB(search as string);
+    const allEvents = await eventService.eventGetAllIntoDB(search);
 
     sendResponse(res,{
         statusCode:200,
