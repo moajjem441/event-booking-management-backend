@@ -21,11 +21,23 @@ const eventCreateService = async(payload:ICreateEvent)=>{
 }
 
 
-const eventGetAllIntoDB = async()=>{
+const eventGetAllIntoDB = async(search:string)=>{
 
-    const result = await pool.query(`
-        SELECT * FROM events 
-        `)
+    if(search && search.trim() !== ""){
+        const searchTerm= `%${search.trim()}%`;
+        
+         const result = await pool.query(`
+        SELECT * FROM events  WHERE title ILIKE $1 OR description ILIKE $1 ORDER BY created_at DESC
+        `,[searchTerm])
+
+        return result .rows;
+    };
+
+     const result = await pool.query(`
+        SELECT * FROM events ORDER BY created_at DESC
+        `);
+
+   
 
         return result.rows
 
