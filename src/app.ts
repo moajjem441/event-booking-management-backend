@@ -8,6 +8,7 @@ import sendResponse from "./utils/sendResponse";
 import { AppError } from "./utils/appError";
 import { eventRoute } from "./modules/events/event.route";
 import { authRoute } from "./modules/auth/auth.route";
+import { bookingRoute } from "./modules/bookings/booking.route";
 
 
 const app = express();
@@ -147,6 +148,14 @@ app.use("/api/v1/auth",authRoute);
 app.use("/api/v1/events",eventRoute)
 // app.use("/api/v1/events",eventRoute)
 // app.use("/api/v1/events/:id",eventRoute)
+
+
+
+
+
+
+//booking module
+app.use("/api/v1/bookings",bookingRoute)
 
 app.use(globalErrorHandler)
 export default app;
