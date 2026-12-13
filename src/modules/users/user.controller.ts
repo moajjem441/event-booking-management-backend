@@ -30,7 +30,14 @@ const createUser = async(req:Request, res:Response)=>{
 
 
 
-const 
+// const  getAllUserController = async(req:Request, res:Response)=>{
+
+//     const result = await userService.getAllUserIntoDB()
+
+//     if (result.rowCount === 0){
+//         throw new AppError(400,"")
+//     }
+// }
 
 
 

@@ -24,16 +24,16 @@ const createUserIntoDB= async(payload:IUser)=>{
 
 
 
-const getAllUserIntoDB = async()=>{
-    const result = await pool.query(`
-        SELECT * FROM users 
-        `)
+// const getAllUserIntoDB = async()=>{
+//     const result = await pool.query(`
+//         SELECT * FROM users 
+//         `)
 
-        return result
-}
+//         return result
+// }
 
 
 export const userService = {
     createUserIntoDB,
-    getAllUserIntoDB,
+    // getAllUserIntoDB,
 }
