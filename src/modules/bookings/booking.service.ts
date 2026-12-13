@@ -13,9 +13,10 @@ const createBookingIntoDB = async(attendeeId:number, payload:ICreateBookingPaylo
         const eventResult = await client.query(
 
             `
-            SELECT id,organizer_id, date, availabe_seats,
-            
-            `
+            SELECT id,organizer_id, date, available_seats,price 
+        
+            FROM events WHERE id=$1 FOR UPDATE
+            `,[event_id]
         )
 
     }catch{}
