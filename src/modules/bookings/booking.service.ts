@@ -8,7 +8,15 @@ const createBookingIntoDB = async(attendeeId:number, payload:ICreateBookingPaylo
     const client = await pool.connect();
 
     try{
-        await client.query("BEGIN")
+        await client.query("BEGIN");
+
+        const eventResult = await client.query(
+
+            `
+            SELECT id,organizer_id, date, availabe_seats,
+            
+            `
+        )
 
     }catch{}
 }
