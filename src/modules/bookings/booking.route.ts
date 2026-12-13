@@ -9,4 +9,11 @@ router.post("/",authorization("attendee","organizer"),
     bookingController.createBookingController
 );
 
+
+router.get("/",authorization("attendee","organizer"),
+    bookingController.getUserBookingsController
+);
+
+
+
 export const bookingRoute = router;
