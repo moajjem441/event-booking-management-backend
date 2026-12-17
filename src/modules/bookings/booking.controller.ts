@@ -65,8 +65,38 @@ const getUserBookingsController = async (req: Request, res: Response) => {
 
 
 
+const cancelBookingController = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const bookingId = Number(id);
+
+  if (typeof id !== "string" || !/^\d+$/.test(id) || bookingId <= 0) {
+    throw new AppError(400, "Invalid booking ID");
+  }
+
+  const userId = Number(req.user?.id);
+
+  if (!userId) {
+    throw new AppError(401, "Unauthorized access");
+  }
+
+  const cancelledBooking = await bookingService.cancelBookingIntoDB(
+    bookingId,
+    userId
+  );
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Booking cancelled successfully",
+    data: cancelledBooking,
+  });
+};
+
+
+
 
 export const bookingController = {
   createBookingController,
-  getUserBookingsController
+  getUserBookingsController,
+  cancelBookingController
 };

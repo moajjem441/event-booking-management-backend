@@ -166,12 +166,10 @@ const cancelBookingIntoDB = async (bookingId: number, userId: number) => {
   try {
     await client.query("BEGIN");
 
-    // ১. বুকিং খোঁজা এবং রো-লক করা (404)
+   
     const bookingResult = await client.query(
       `
-      SELECT * FROM bookings
-      WHERE id = $1
-      FOR UPDATE
+      SELECT * FROM bookings  WHERE id = $1   FOR UPDATE
       `,
       [bookingId]
     );
@@ -182,22 +180,17 @@ const cancelBookingIntoDB = async (bookingId: number, userId: number) => {
 
     const booking = bookingResult.rows[0];
 
-    // ২. Ownership চেক (403) — শুধু যে ইউজার বুকিং করেছে সেই ক্যানসেল করতে পারবে
     if (Number(booking.attendee_id) !== Number(userId)) {
       throw new AppError(403, "You are not authorized to cancel this booking");
     }
 
-    // ৩. আগেই cancelled হয়ে আছে কি না চেক (409 Conflict)
     if (booking.status === "cancelled") {
       throw new AppError(409, "Booking is already cancelled");
     }
 
-    // ৪. সংশ্লিষ্ট ইভেন্টের তারিখ চেক ও সিট আপডেটের জন্য রো-লক (400)
     const eventResult = await client.query(
       `
-      SELECT id, date FROM events
-      WHERE id = $1
-      FOR UPDATE
+      SELECT id, date FROM events WHERE id = $1 FOR UPDATE
       `,
       [booking.event_id]
     );
@@ -215,24 +208,17 @@ const cancelBookingIntoDB = async (bookingId: number, userId: number) => {
       );
     }
 
-    // ৫. বুকিংয়ের স্ট্যাটাস cancelled করা
     const updatedBookingResult = await client.query(
       `
-      UPDATE bookings
-      SET status = 'cancelled',
-          updated_at = CURRENT_TIMESTAMP
-      WHERE id = $1
-      RETURNING *
+      UPDATE bookings SET status = 'cancelled', updated_at = CURRENT_TIMESTAMP
+      WHERE id = $1  RETURNING *
       `,
       [bookingId]
     );
 
-    // ৬. tickets_booked সংখ্যাটা ইভেন্টের available_seats-এ ফেরত যোগ করা
     await client.query(
       `
-      UPDATE events
-      SET available_seats = available_seats + $1,
-          updated_at = CURRENT_TIMESTAMP
+      UPDATE events SET available_seats = available_seats + $1,updated_at = CURRENT_TIMESTAMP
       WHERE id = $2
       `,
       [booking.tickets_booked, booking.event_id]
