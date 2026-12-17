@@ -15,5 +15,9 @@ router.get("/",authorization("attendee","organizer"),
 );
 
 
+router.patch( "/:id/cancel", authorization("attendee", "organizer"),
+  bookingController.cancelBookingController
+);
+
 
 export const bookingRoute = router;
