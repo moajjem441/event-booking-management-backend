@@ -2,7 +2,7 @@ import { pool } from "../../db";
 import sendResponse from "../../utils/sendResponse";
 import type { IUser } from "./user.interface";
 import bcrypt from "bcrypt"
-
+import type { Request, Response } from "express";
 
 
 const createUserIntoDB= async(payload:IUser)=>{
@@ -24,12 +24,20 @@ const createUserIntoDB= async(payload:IUser)=>{
 
 
 
-const getAllUserIntoDB = async()=>{
+const getAllUserIntoDB = async(req: Request, res: Response)=>{
     const result = await pool.query(`
-        SELECT * FROM users 
+        SELECT id,name,email,role FROM users 
         `)
 
-        return result
+        // return result
+
+        sendResponse(res,{
+            statusCode:200,
+            success:true,
+            message:"User retrieve Successfully",
+            data:result.rows
+
+        })
 }
 
 
