@@ -9,6 +9,7 @@ import { userController } from "./user.controller";
 
 router.post("/",userController.createUser);
 
+router.get("/",userController.getAllUserController);
 
 
 

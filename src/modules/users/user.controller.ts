@@ -1,6 +1,7 @@
 import type {Response,Request} from "express";
 import { userService } from "./user.service";
 import sendResponse from "../../utils/sendResponse";
+import { AppError } from "../../utils/appError";
 
 
 
@@ -30,17 +31,18 @@ const createUser = async(req:Request, res:Response)=>{
 
 
 
-// const  getAllUserController = async(req:Request, res:Response)=>{
+const  getAllUserController = async(req:Request, res:Response)=>{
 
-//     const result = await userService.getAllUserIntoDB()
+    const result = await userService.getAllUserIntoDB()
 
-//     if (result.rowCount === 0){
-//         throw new AppError(400,"")
-//     }
-// }
+    if (result.rowCount === 0){
+        throw new AppError(400,"")
+    }
+}
 
 
 
 export const userController={
     createUser,
+    getAllUserController
 }
