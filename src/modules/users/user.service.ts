@@ -24,20 +24,14 @@ const createUserIntoDB= async(payload:IUser)=>{
 
 
 
-const getAllUserIntoDB = async(req: Request, res: Response)=>{
+const getAllUserIntoDB = async()=>{
     const result = await pool.query(`
         SELECT id,name,email,role FROM users 
         `)
 
-        // return result
+        return result
 
-        sendResponse(res,{
-            statusCode:200,
-            success:true,
-            message:"User retrieve Successfully",
-            data:result.rows
-
-        })
+       
 }
 
 

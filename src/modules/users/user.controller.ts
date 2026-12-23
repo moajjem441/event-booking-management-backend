@@ -38,6 +38,14 @@ const  getAllUserController = async(req:Request, res:Response)=>{
     if (result.rowCount === 0){
         throw new AppError(400,"")
     }
+
+     sendResponse(res,{
+            statusCode:200,
+            success:true,
+            message:"User retrieve Successfully",
+            data:result.rows
+
+        })
 }
 
 
