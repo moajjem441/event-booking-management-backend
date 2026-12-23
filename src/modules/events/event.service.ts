@@ -100,16 +100,14 @@ const getSingleEventService = async (id: number) => {
 
 
 
+
 const updateEventIntoDB = async (
   eventId: number,
   organizerId: number,
   payload: IUpdateEventPayload,
 ) => {
   const existingEventResult = await pool.query(
-    `
-    
-    SELECT * FROM events WHERE id = $1
-    `,
+    `SELECT * FROM events WHERE id = $1`,
     [eventId],
   );
 
@@ -148,14 +146,12 @@ const updateEventIntoDB = async (
   if (payload.total_seats !== undefined) {
     const soldResult = await pool.query(
       `
-          
-          SELECT COALESCE(SUM(tickets_booked),0) AS sold FROM bookings 
-          WHERE event_id=$1 AND  status = 'confirmed
-          `,
+      SELECT COALESCE(SUM(tickets_booked), 0) AS sold
+      FROM bookings
+      WHERE event_id = $1 AND status = 'confirmed'
+      `,
       [eventId],
     );
-
-    // }
 
     const soldTickets = Number(soldResult.rows[0].sold);
     const newAvailableSeats = payload.total_seats - soldTickets;
@@ -170,21 +166,24 @@ const updateEventIntoDB = async (
     setClauses.push(`available_seats = $${paramIndex}`);
     values.push(newAvailableSeats);
     paramIndex++;
+  }
 
-    setClauses.push(`updated_at = CURRENT_TIMESTAMP`);
-    values.push(eventId);
+  setClauses.push(`updated_at = CURRENT_TIMESTAMP`);
 
-    const query = `
+  values.push(eventId);
+
+  const query = `
     UPDATE events
     SET ${setClauses.join(", ")}
     WHERE id = $${paramIndex}
     RETURNING *
   `;
 
-    const updatedResult = await pool.query(query, values);
-    return updatedResult.rows[0];
-  }
+  const updatedResult = await pool.query(query, values);
+
+  return updatedResult.rows[0];
 };
+
 
 
 const deleteEventFromDB = async(eventId:number, organizerId:number)=>{
