@@ -39,9 +39,7 @@ export const initDB = async () => {
   )
 `);
 
-
-
-await pool.query(`
+    await pool.query(`
 
   CREATE TABLE IF NOT EXISTS bookings (
   
@@ -55,8 +53,7 @@ await pool.query(`
   updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 
   )
-  `)
-
+  `);
 
     console.log("Database connected!!");
   } catch (error: any) {
